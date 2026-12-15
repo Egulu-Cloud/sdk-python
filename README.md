@@ -1,12 +1,34 @@
-# egulu-sdk (Python)
+<p align="center">
+  <a href="https://egulu.cloud/"><img src="https://raw.githubusercontent.com/Egulu-Cloud/.github/main/profile/egulu.png" width="72" alt="Egulu"></a>
+</p>
 
-Use the Egulu API from Python 3.10 or later. The SDK has no runtime dependencies. With a credential configured, list available locations without creating resources.
+<h1 align="center">Egulu Cloud SDK for Python</h1>
+
+<p align="center">Automate cloud tasks in Python 3.10 or later using only the SDK and the standard library.</p>
+
+<p align="center">
+  <a href="https://github.com/Egulu-Cloud/sdk-python/releases/tag/v0.1.0">v0.1.0</a> &nbsp;·&nbsp;
+  <a href="https://egulu.cloud/developers">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://docs.egulu.cloud/api/">API reference</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Egulu-Cloud/sdk-python/issues">Issues</a> &nbsp;·&nbsp;
+  <a href="https://egulu.cloud/">Egulu Cloud</a>
+</p>
 
 ## Install
+
+In a Python 3.10+ virtual environment, install the wheel from the GitHub release.
 
 ```sh
 python -m pip install https://github.com/Egulu-Cloud/sdk-python/releases/download/v0.1.0/egulu_sdk-0.1.0-py3-none-any.whl
 ```
+
+A [source distribution](https://github.com/Egulu-Cloud/sdk-python/releases/download/v0.1.0/egulu_sdk-0.1.0.tar.gz) is also available. Check which environment contains the SDK with `python -m pip show egulu-sdk`.
+
+## List available locations
+
+Supply a short-lived Egulu access token through the `PLAT_ACCESS_TOKEN` environment variable in the process running the example. Keep the token out of source files and logs.
+
+Save this example as `locations.py` and run `python locations.py`.
 
 ```python
 from egulu_sdk import Client
@@ -16,12 +38,31 @@ for location in client.locations_list()["locations"]:
     print(location["locationId"])
 ```
 
-Errors are `ProblemError` (RFC 9457) with `.code`. Transient failures are retried with the same `requestId`, so a repeated call is deduplicated by the server.
+The script prints one location ID per line. It reads `GET /v1/locations` without creating any resources.
 
-## Downloads and support
+## Handle an API error
 
-[Version 0.1.0](https://github.com/Egulu-Cloud/sdk-python/releases/tag/v0.1.0) includes SHA-256 checksums and a software bill of materials. Download the assets and SHA256SUMS into one directory and run `sha256sum -c SHA256SUMS` on Linux to check the files.
+An API problem includes an HTTP status and a code you can use in your script. To handle authentication failures separately, replace the loop above with the following.
 
-[Developer guide](https://egulu.cloud/developers) · [API reference](https://docs.egulu.cloud/api/) · [Report a problem](https://github.com/Egulu-Cloud/sdk-python/issues) · [Private support](https://egulu.cloud/contact)
+```python
+from egulu_sdk import ProblemError
 
-Keep tokens, personal information and project data out of public issues.
+try:
+    result = client.locations_list()
+except ProblemError as error:
+    if error.status == 401:
+        raise SystemExit("Supply a fresh access token.") from None
+    raise
+else:
+    print(len(result["locations"]))
+```
+
+If Python cannot find `egulu_sdk`, run the install command and the script with the same interpreter. The package name uses a hyphen and the Python import uses an underscore.
+
+## Releases and support
+
+The [v0.1.0 release](https://github.com/Egulu-Cloud/sdk-python/releases/tag/v0.1.0) includes [SHA-256 checksums](SHA256SUMS) and software bills of materials in SPDX format. This project uses the [Apache License 2.0](LICENSE).
+
+- [Report a client issue](https://github.com/Egulu-Cloud/sdk-python/issues) with your SDK version and Python version. Include a minimal example using sample data.
+- For help with your account or project, email [support@egulu.cloud](mailto:support@egulu.cloud).
+- Report vulnerabilities privately to [security@egulu.cloud](mailto:security@egulu.cloud). Keep tokens, personal information and project details out of public issues.
