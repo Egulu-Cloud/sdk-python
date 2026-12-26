@@ -1,3 +1,5 @@
+<img src="./logo.png" width="104" alt="Egulu Cloud">
+
 # Egulu Cloud SDK for Python
 
 [![Release v0.1.0](docs/release.svg)](https://github.com/Egulu-Cloud/sdk-python/releases/tag/v0.1.0) [![Python · 3.10+](docs/runtime.svg)](#install) [![Apache License 2.0](docs/license.svg)](LICENSE)
