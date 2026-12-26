@@ -12,13 +12,13 @@ List locations from a Python script, then handle API errors by status and code. 
 
 ## Install
 
-In a Python 3.10+ virtual environment, install the wheel from the GitHub release.
+In a Python 3.10+ virtual environment, install [egulu-sdk from PyPI](https://pypi.org/project/egulu-sdk/0.1.0/).
 
 ```sh
-python -m pip install https://github.com/Egulu-Cloud/sdk-python/releases/download/v0.1.0/egulu_sdk-0.1.0-py3-none-any.whl
+python -m pip install egulu-sdk==0.1.0
 ```
 
-A [source distribution](https://github.com/Egulu-Cloud/sdk-python/releases/download/v0.1.0/egulu_sdk-0.1.0.tar.gz) is also available. Check which environment contains the SDK with `python -m pip show egulu-sdk`.
+The [wheel and source distribution](https://pypi.org/project/egulu-sdk/0.1.0/#files) are also available for download. Check which environment contains the SDK with `python -m pip show egulu-sdk`.
 
 ## List available locations
 
